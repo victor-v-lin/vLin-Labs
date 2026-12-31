@@ -41,8 +41,10 @@
     .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
     .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 7px 15px; border-radius: 999px; background: #E3EAFB; color: #173FA6; font-size: .92rem; font-weight: 650; text-decoration: none; }
     .button.secondary { background: #EFEBE2; color: var(--text); }
-    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
     footer p { margin: 0; }
+    footer .give { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    footer .button { border: 1px solid var(--line); }
     .support { color: inherit; text-decoration-color: #A9AEA9; text-underline-offset: 3px; }
     @media (max-width: 520px) { body { padding-top: 12px; } header { padding-top: 34px; } .app { min-height: 0; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -108,7 +110,7 @@
 
   <footer>
     <p>© 2026 vLin Labs</p>
-    <p>If you enjoy these apps, <a class="support" href="https://venmo.com/u/Victorr-lin" target="_blank" rel="noopener noreferrer">Venmo support is optional</a>.</p>
+    <p class="give"><a class="button secondary" href="https://venmo.com/u/vLin-Labs" target="_blank" rel="noopener noreferrer">Support on Venmo</a> <span>or <a class="support" href="https://github.com/sponsors/victor-v-lin" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a></span></p>
   </footer>
 </body>
 </html>
