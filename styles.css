@@ -86,7 +86,7 @@ section { padding-top: 84px; }
 .app:target { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .hello { padding: 32px 24px; }
-.hello p { margin: 8px 0 22px; }
+.hello p { max-width: 56ch; margin: 8px 0 22px; }
 .hello .btn { overflow-wrap: anywhere; }
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
 footer p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; }
@@ -123,15 +123,15 @@ h1 { max-width: 12ch; }
 .hello { background: #1F55DB; color: #fff; border-radius: 28px; padding: 32px 24px; box-shadow: var(--shadow); }
 .hello .btn { background: #fff; color: #173FA6; }
 .hello :focus-visible { outline-color: #fff; }
-.social { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; }
-.social a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; font-size: .95rem; text-underline-offset: 4px; }
+.social { display: flex; gap: 10px; }
+.social a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; transition: background-color .2s ease; }
+.social a:hover { background: rgba(255,255,255,.28); }
+.social svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
 .about { padding: 28px 24px; }
 .about p { max-width: 62ch; margin-top: 14px; color: var(--muted); }
 .about strong { color: var(--text); }
 .about .btns { margin-top: 22px; }
 .give { padding: 32px 24px; }
-#improve { margin-top: 14px; }
-#improve p a { color: var(--brand); text-underline-offset: 3px; }
 .give p { max-width: 56ch; margin: 8px 0 22px; color: var(--muted); }
 section.near { padding-top: 14px; }
 @media (min-width: 700px) { .about, .give, .hello { padding: 48px; } }
