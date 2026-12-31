@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F4EE">
+  <meta name="description" content="Meet the vLin family of purposeful apps for faith, friends, money, and focus.">
+  <title>vLin Labs — Purposeful apps, made with care</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F7F4EE;
+      --card: #fff;
+      --text: #1D241F;
+      --muted: #5E665F;
+      --brand: #1F55DB;
+      --line: rgba(29, 36, 31, .09);
+      --shadow: 0 8px 28px rgba(40, 50, 42, .10);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body { max-width: 1040px; margin: 0 auto; padding: 24px 20px 32px; color: var(--text); line-height: 1.55; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+    header { padding: 42px 0 34px; }
+    .eyebrow { margin: 0 0 10px; color: var(--brand); font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 14ch; margin: 0; font-family: ui-serif, Georgia, serif; font-size: clamp(2.8rem, 9vw, 5rem); letter-spacing: -.045em; line-height: 1.02; }
+    .intro { max-width: 56ch; margin: 18px 0 0; color: var(--muted); font-size: clamp(1.05rem, 3vw, 1.2rem); }
+    main { padding-top: 10px; }
+    .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
+    h2 { margin: 0; font-family: ui-serif, Georgia, serif; font-size: clamp(1.7rem, 5vw, 2.25rem); letter-spacing: -.025em; line-height: 1.15; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 14px; }
+    .app { display: flex; flex-direction: column; min-height: 268px; padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+    .app-heading { display: flex; align-items: center; gap: 14px; }
+    .app-icon { width: 60px; height: 60px; border-radius: 18px; box-shadow: 0 0 0 1px var(--line); }
+    h3 { margin: 0; font-size: 1.1rem; }
+    .tagline { margin: 19px 0 5px; color: var(--brand); font-family: ui-serif, Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+    .description { margin: 0; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
+    .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 7px 15px; border-radius: 999px; background: #E3EAFB; color: #173FA6; font-size: .92rem; font-weight: 650; text-decoration: none; }
+    .button.secondary { background: #EFEBE2; color: var(--text); }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    footer p { margin: 0; }
+    .support { color: inherit; text-decoration-color: #A9AEA9; text-underline-offset: 3px; }
+    @media (max-width: 520px) { body { padding-top: 12px; } header { padding-top: 34px; } .app { min-height: 0; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Independent apps by vLin</p>
+    <h1>Small apps for the things that matter.</h1>
+    <p class="intro">vLin Labs makes thoughtful, easy-to-use apps for faith, friends, money, and focus. Each one is built to do one thing well.</p>
+  </header>
+
+  <main id="apps">
+    <div class="section-heading">
+      <h2>The vLin app family</h2>
+      <p>Explore the apps</p>
+    </div>
+    <div class="apps">
+      <article class="app" id="altar">
+        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/altar.svg" alt="" width="60" height="60"><h3>Altar</h3></div>
+        <p class="tagline">Pray for each other, every day.</p>
+        <p class="description">Share prayer requests with friends and family, keep private notes, and build a daily habit of prayer.</p>
+        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Altar/">Open Altar</a><a class="button secondary" href="https://github.com/victor-v-lin/Altar">Source code</a></div>
+      </article>
+      <article class="app" id="cedar">
+        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/cedar.svg" alt="" width="60" height="60"><h3>Cedar</h3></div>
+        <p class="tagline">The Bible, one story at a time.</p>
+        <p class="description">75 short stories for new Christians, plus the whole Bible in English and Traditional Chinese.</p>
+        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Cedar/">Open Cedar</a><a class="button secondary" href="https://github.com/victor-v-lin/Cedar">Source code</a></div>
+      </article>
+      <article class="app" id="firstindex">
+        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/firstindex.svg" alt="" width="60" height="60"><h3>FirstIndex</h3></div>
+        <p class="tagline">Start investing from zero.</p>
+        <p class="description">A simple roadmap, a compound growth chart, a budget, and a plain-English glossary.</p>
+        <div class="links"><a class="button" href="https://victor-v-lin.github.io/FirstIndex/">Open FirstIndex</a><a class="button secondary" href="https://github.com/victor-v-lin/FirstIndex">Source code</a></div>
+      </article>
+      <article class="app" id="deeper">
+        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/deeper.svg" alt="" width="60" height="60"><h3>Deeper</h3></div>
+        <p class="tagline">Skip the small talk.</p>
+        <p class="description">240 conversation starters for friends and small groups, with or without faith questions.</p>
+        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Deeper/">Open Deeper</a><a class="button secondary" href="https://github.com/victor-v-lin/Deeper">Source code</a></div>
+      </article>
+      <article class="app" id="write">
+        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/write.svg" alt="" width="60" height="60"><h3>Write</h3></div>
+        <p class="tagline">A quiet, fast place for notes.</p>
+        <p class="description">Folders, highlights, and simple formatting. Notes save on your device first, then sync when you sign in.</p>
+        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Write/">Open Write</a><a class="button secondary" href="https://github.com/victor-v-lin/Write">Source code</a></div>
+      </article>
+      <article class="app" id="say">
+        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/say.svg" alt="" width="60" height="60"><h3>Say</h3></div>
+        <p class="tagline">Messages, just with friends.</p>
+        <p class="description">A calm place for one-to-one and group chats, with people you add by email.</p>
+        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Say/">Open Say</a><a class="button secondary" href="https://github.com/victor-v-lin/Say">Source code</a></div>
+      </article>
+      <article class="app" id="brief">
+        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/brief.svg" alt="" width="60" height="60"><h3>Brief</h3></div>
+        <p class="tagline">Caught up in a few minutes.</p>
+        <p class="description">A short daily read on the news, with a watchlist for the stocks and crypto you follow.</p>
+        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Brief/">Open Brief</a><a class="button secondary" href="https://github.com/victor-v-lin/Brief">Source code</a></div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 vLin Labs</p>
+    <p>If you enjoy these apps, <a class="support" href="https://venmo.com/u/Victorr-lin" target="_blank" rel="noopener noreferrer">Venmo support is optional</a>.</p>
+  </footer>
+</body>
+</html>
