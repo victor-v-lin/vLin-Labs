@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#0F1411">
   <meta name="description" content="Meet the vLin family of purposeful apps for faith, friends, money, and focus.">
   <title>vLin Labs — Purposeful apps, made with care</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>
     // Dark is the default; a saved light choice is applied before the page paints
     try { if (localStorage.getItem('labs.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
@@ -19,6 +21,7 @@
       --text: #EFF2EC;
       --muted: #9FAAA1;
       --brand: #9DB6FF;
+      --logo: #4D7DF7;
       --tint: #1F2A47;
       --on-tint: #9DB6FF;
       --line: rgba(239, 242, 236, .10);
@@ -33,6 +36,7 @@
       --text: #1D241F;
       --muted: #5E665F;
       --brand: #1F55DB;
+      --logo: #1F55DB;
       --tint: #E3EAFB;
       --on-tint: #173FA6;
       --line: rgba(29, 36, 31, .09);
@@ -46,6 +50,8 @@
     .bar { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
     .bar a { padding: 10px 0; color: var(--muted); font-size: .95rem; font-weight: 600; text-decoration: none; }
     .bar a:hover { color: var(--text); }
+    .bar .logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--text); font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+    .logo svg { width: 38px; height: auto; fill: var(--logo); }
     .theme { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--text); cursor: pointer; }
     .theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .moon, [data-theme="light"] .sun { display: none; }
@@ -77,12 +83,13 @@
     footer .give { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
     footer .button { border: 1px solid var(--line); }
     .support { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
-    @media (max-width: 520px) { body { padding-top: 12px; } header { padding-top: 18px; } .app { min-height: 0; } }
+    @media (max-width: 520px) { .bar { gap: 14px; } body { padding-top: 12px; } header { padding-top: 18px; } .app { min-height: 0; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
   <nav class="bar" aria-label="Main">
+    <a class="logo" href="./"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50.26 69.12C50.46 68.80 51.27 67.48 52.08 66.17C54.47 62.28 60.25 52.83 61.33 51.04C61.88 50.13 62.49 49.13 62.68 48.83C62.86 48.52 63.22 47.94 63.48 47.52C63.73 47.11 64.58 45.72 65.37 44.43C66.16 43.14 67.66 40.67 68.71 38.95C69.76 37.23 70.73 35.65 70.86 35.43C71.18 34.92 76.15 26.77 77.92 23.86C79.76 20.83 80.18 20.13 80.18 20.10C80.18 20.01 76.27 20.13 75.75 20.24C72.17 20.94 70.58 22.35 65.55 29.27C63.25 32.44 62.13 33.59 60.48 34.53C55.89 37.13 44.76 37.29 39.64 34.84C37.50 33.81 36.54 32.81 33.74 28.65C28.69 21.18 27.14 20.05 21.92 20.09L19.83 20.11L20.87 21.84C21.45 22.79 23.42 26.04 25.25 29.07C29.53 36.16 29.72 36.48 33.21 42.28C34.83 44.96 37.50 49.39 39.15 52.12C40.79 54.84 42.73 58.06 43.45 59.26C44.17 60.46 45.39 62.48 46.17 63.75C46.94 65.03 48.03 66.83 48.59 67.76C49.86 69.86 49.80 69.76 49.86 69.72C49.89 69.71 50.07 69.43 50.26 69.12zM52.44 28.23C55.22 27.96 57.80 27.24 59.41 26.25C61.02 25.28 61.92 24.18 64.73 19.75C67.86 14.84 69.25 13.22 71.09 12.35C72.28 11.79 71.24 11.84 82.68 11.80L92.85 11.77L93.87 10.07C94.44 9.14 95.62 7.19 96.51 5.74C97.40 4.28 98.51 2.47 98.98 1.69C99.44 0.92 99.87 0.23 99.92 0.15L100.02 -0.00L86.20 0.02L72.39 0.03L71.94 0.18C69.77 0.91 68.03 2.72 65.27 7.10C61.76 12.69 60.82 13.79 58.70 14.83C54.10 17.09 45.50 17.11 41.00 14.86C38.91 13.82 38.03 12.81 35.37 8.38C34.03 6.17 33.55 5.39 32.98 4.60C31.15 2.02 29.81 0.83 28.06 0.22L27.54 0.03L13.77 0.02C6.20 0.01 0.00 0.01 -0.00 0.03C-0.00 0.06 0.88 1.50 3.98 6.58C4.88 8.07 5.97 9.85 6.38 10.54L7.14 11.79L17.31 11.81L27.48 11.83L27.97 11.98C30.26 12.69 31.89 14.44 35.03 19.62C37.75 24.11 38.51 25.10 39.95 26.06C41.65 27.19 44.32 27.98 47.26 28.22C47.75 28.26 48.27 28.31 48.44 28.32C48.94 28.36 51.69 28.30 52.44 28.23z"/></svg>vLin Labs</a>
     <a href="#apps">Apps</a>
     <a href="#about">About us</a>
     <button class="theme" id="theme" type="button" aria-label="Switch between dark and light"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
