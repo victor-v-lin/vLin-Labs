@@ -77,7 +77,7 @@
     .about { margin-top: 48px; padding: 28px 24px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 20px; }
     .about p { max-width: 62ch; margin: 14px 0 0; color: var(--muted); }
     .about strong { color: var(--text); }
-    .about .button { margin-top: 20px; }
+    .about .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
     footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
     footer p { margin: 0; }
     footer .give { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
@@ -155,7 +155,10 @@
       <h2 id="about-h">About us</h2>
       <p>vLin Labs is an independent studio in the San Francisco Bay Area. We make simple, calm apps that each do one job well.</p>
       <p>It was started by <strong>Victor Lin</strong>, Founder and CEO, who designs and builds every app. He has spent 7+ years launching software products at companies including Salesforce, eBay, and Amazon Web Services.</p>
-      <a class="button" href="https://victor-v-lin.github.io/home/">Meet our founder</a>
+      <div class="actions">
+        <a class="button" href="https://victor-v-lin.github.io/home/">Meet our founder</a>
+        <a class="button secondary" href="mailto:vlin.labs@gmail.com">vlin.labs@gmail.com</a>
+      </div>
     </section>
   </main>
 
