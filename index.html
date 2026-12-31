@@ -3,174 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>vLin Labs | Small apps for the things that matter</title>
+  <meta name="description" content="vLin Labs makes thoughtful, easy-to-use apps for faith, family, friends, money, and focus.">
   <meta name="theme-color" content="#0F1411">
-  <meta name="description" content="Meet the vLin family of purposeful apps for faith, family, friends, money, and focus.">
-  <title>vLin Labs — Purposeful apps, made with care</title>
+  <link rel="canonical" href="https://victor-v-lin.github.io/vLin-Labs/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://victor-v-lin.github.io/vLin-Labs/">
+  <meta property="og:title" content="vLin Labs">
+  <meta property="og:description" content="vLin Labs makes thoughtful, easy-to-use apps for faith, family, friends, money, and focus.">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>
     // Dark is the default; a saved light choice is applied before the page paints
-    try { if (localStorage.getItem('labs.theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    (function () {
+      var t; try { t = localStorage.getItem('labs.theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
   </script>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0F1411;
-      --card: #19201B;
-      --soft: #232C26;
-      --text: #EFF2EC;
-      --muted: #9FAAA1;
-      --brand: #9DB6FF;
-      --logo: #4D7DF7;
-      --tint: #1F2A47;
-      --on-tint: #9DB6FF;
-      --line: rgba(239, 242, 236, .10);
-      --shadow: 0 10px 30px rgba(0, 0, 0, .45);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    }
-    :root[data-theme="light"] {
-      color-scheme: light;
-      --bg: #F7F4EE;
-      --card: #fff;
-      --soft: #EFEBE2;
-      --text: #1D241F;
-      --muted: #5E665F;
-      --brand: #1F55DB;
-      --logo: #1F55DB;
-      --tint: #E3EAFB;
-      --on-tint: #173FA6;
-      --line: rgba(29, 36, 31, .09);
-      --shadow: 0 8px 28px rgba(40, 50, 42, .10);
-    }
-    * { box-sizing: border-box; }
-    html { background: var(--bg); scroll-behavior: smooth; }
-    body { max-width: 1040px; margin: 0 auto; padding: 24px 20px 32px; color: var(--text); line-height: 1.55; }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
-    .bar { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
-    .bar a { padding: 10px 0; color: var(--muted); font-size: .95rem; font-weight: 600; text-decoration: none; }
-    .bar a:hover { color: var(--text); }
-    .bar .logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; color: var(--text); font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
-    .logo svg { width: 38px; height: auto; fill: var(--logo); }
-    .theme { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--text); cursor: pointer; }
-    .theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .moon, [data-theme="light"] .sun { display: none; }
-    [data-theme="light"] .moon { display: block; }
-    header { padding: 26px 0 34px; }
-    .eyebrow { margin: 0 0 10px; color: var(--brand); font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { max-width: 14ch; margin: 0; font-family: ui-serif, Georgia, serif; font-size: clamp(2.8rem, 9vw, 5rem); letter-spacing: -.045em; line-height: 1.02; }
-    .intro { max-width: 56ch; margin: 18px 0 0; color: var(--muted); font-size: clamp(1.05rem, 3vw, 1.2rem); }
-    main { padding-top: 10px; }
-    .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
-    h2 { margin: 0; font-family: ui-serif, Georgia, serif; font-size: clamp(1.7rem, 5vw, 2.25rem); letter-spacing: -.025em; line-height: 1.15; }
-    .section-heading p { margin: 0; color: var(--muted); }
-    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 14px; }
-    .app { display: flex; flex-direction: column; min-height: 268px; padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
-    .app-heading { display: flex; align-items: center; gap: 14px; }
-    .app-icon { width: 60px; height: 60px; border-radius: 18px; box-shadow: 0 0 0 1px var(--line); }
-    h3 { margin: 0; font-size: 1.1rem; }
-    .tagline { margin: 19px 0 5px; color: var(--brand); font-family: ui-serif, Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
-    .description { margin: 0; color: var(--muted); }
-    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
-    .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 7px 15px; border-radius: 999px; background: var(--tint); color: var(--on-tint); font-size: .92rem; font-weight: 650; text-decoration: none; }
-    .button.secondary { background: var(--soft); color: var(--text); }
-    .about { margin-top: 48px; padding: 28px 24px; border: 1px solid var(--line); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 20px; }
-    .about p { max-width: 62ch; margin: 14px 0 0; color: var(--muted); }
-    .about strong { color: var(--text); }
-    .about .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
-    footer p { margin: 0; }
-    footer .give { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-    footer .button { border: 1px solid var(--line); }
-    .support { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
-    @media (max-width: 520px) { .bar { gap: 14px; } body { padding-top: 12px; } header { padding-top: 18px; } .app { min-height: 0; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  <link rel="stylesheet" href="styles.css?v=1">
 </head>
-<body>
-  <nav class="bar" aria-label="Main">
-    <a class="logo" href="./"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50.26 69.12C50.46 68.80 51.27 67.48 52.08 66.17C54.47 62.28 60.25 52.83 61.33 51.04C61.88 50.13 62.49 49.13 62.68 48.83C62.86 48.52 63.22 47.94 63.48 47.52C63.73 47.11 64.58 45.72 65.37 44.43C66.16 43.14 67.66 40.67 68.71 38.95C69.76 37.23 70.73 35.65 70.86 35.43C71.18 34.92 76.15 26.77 77.92 23.86C79.76 20.83 80.18 20.13 80.18 20.10C80.18 20.01 76.27 20.13 75.75 20.24C72.17 20.94 70.58 22.35 65.55 29.27C63.25 32.44 62.13 33.59 60.48 34.53C55.89 37.13 44.76 37.29 39.64 34.84C37.50 33.81 36.54 32.81 33.74 28.65C28.69 21.18 27.14 20.05 21.92 20.09L19.83 20.11L20.87 21.84C21.45 22.79 23.42 26.04 25.25 29.07C29.53 36.16 29.72 36.48 33.21 42.28C34.83 44.96 37.50 49.39 39.15 52.12C40.79 54.84 42.73 58.06 43.45 59.26C44.17 60.46 45.39 62.48 46.17 63.75C46.94 65.03 48.03 66.83 48.59 67.76C49.86 69.86 49.80 69.76 49.86 69.72C49.89 69.71 50.07 69.43 50.26 69.12zM52.44 28.23C55.22 27.96 57.80 27.24 59.41 26.25C61.02 25.28 61.92 24.18 64.73 19.75C67.86 14.84 69.25 13.22 71.09 12.35C72.28 11.79 71.24 11.84 82.68 11.80L92.85 11.77L93.87 10.07C94.44 9.14 95.62 7.19 96.51 5.74C97.40 4.28 98.51 2.47 98.98 1.69C99.44 0.92 99.87 0.23 99.92 0.15L100.02 -0.00L86.20 0.02L72.39 0.03L71.94 0.18C69.77 0.91 68.03 2.72 65.27 7.10C61.76 12.69 60.82 13.79 58.70 14.83C54.10 17.09 45.50 17.11 41.00 14.86C38.91 13.82 38.03 12.81 35.37 8.38C34.03 6.17 33.55 5.39 32.98 4.60C31.15 2.02 29.81 0.83 28.06 0.22L27.54 0.03L13.77 0.02C6.20 0.01 0.00 0.01 -0.00 0.03C-0.00 0.06 0.88 1.50 3.98 6.58C4.88 8.07 5.97 9.85 6.38 10.54L7.14 11.79L17.31 11.81L27.48 11.83L27.97 11.98C30.26 12.69 31.89 14.44 35.03 19.62C37.75 24.11 38.51 25.10 39.95 26.06C41.65 27.19 44.32 27.98 47.26 28.22C47.75 28.26 48.27 28.31 48.44 28.32C48.94 28.36 51.69 28.30 52.44 28.23z"/></svg>vLin Labs</a>
-    <a href="#apps">Apps</a>
-    <a href="#about">About us</a>
-    <button class="theme" id="theme" type="button" aria-label="Switch between dark and light"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
-  </nav>
-
-  <header>
-    <p class="eyebrow">Independent apps by vLin</p>
-    <h1>Small apps for the things that matter.</h1>
-    <p class="intro">vLin Labs makes thoughtful, easy-to-use apps for faith, family, friends, money, and focus. Each one is built to do one thing well.</p>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="me" href="#top"><svg class="mark" viewBox="0 0 100 70" aria-hidden="true"><path d="M50.26 69.12C50.46 68.80 51.27 67.48 52.08 66.17C54.47 62.28 60.25 52.83 61.33 51.04C61.88 50.13 62.49 49.13 62.68 48.83C62.86 48.52 63.22 47.94 63.48 47.52C63.73 47.11 64.58 45.72 65.37 44.43C66.16 43.14 67.66 40.67 68.71 38.95C69.76 37.23 70.73 35.65 70.86 35.43C71.18 34.92 76.15 26.77 77.92 23.86C79.76 20.83 80.18 20.13 80.18 20.10C80.18 20.01 76.27 20.13 75.75 20.24C72.17 20.94 70.58 22.35 65.55 29.27C63.25 32.44 62.13 33.59 60.48 34.53C55.89 37.13 44.76 37.29 39.64 34.84C37.50 33.81 36.54 32.81 33.74 28.65C28.69 21.18 27.14 20.05 21.92 20.09L19.83 20.11L20.87 21.84C21.45 22.79 23.42 26.04 25.25 29.07C29.53 36.16 29.72 36.48 33.21 42.28C34.83 44.96 37.50 49.39 39.15 52.12C40.79 54.84 42.73 58.06 43.45 59.26C44.17 60.46 45.39 62.48 46.17 63.75C46.94 65.03 48.03 66.83 48.59 67.76C49.86 69.86 49.80 69.76 49.86 69.72C49.89 69.71 50.07 69.43 50.26 69.12zM52.44 28.23C55.22 27.96 57.80 27.24 59.41 26.25C61.02 25.28 61.92 24.18 64.73 19.75C67.86 14.84 69.25 13.22 71.09 12.35C72.28 11.79 71.24 11.84 82.68 11.80L92.85 11.77L93.87 10.07C94.44 9.14 95.62 7.19 96.51 5.74C97.40 4.28 98.51 2.47 98.98 1.69C99.44 0.92 99.87 0.23 99.92 0.15L100.02 -0.00L86.20 0.02L72.39 0.03L71.94 0.18C69.77 0.91 68.03 2.72 65.27 7.10C61.76 12.69 60.82 13.79 58.70 14.83C54.10 17.09 45.50 17.11 41.00 14.86C38.91 13.82 38.03 12.81 35.37 8.38C34.03 6.17 33.55 5.39 32.98 4.60C31.15 2.02 29.81 0.83 28.06 0.22L27.54 0.03L13.77 0.02C6.20 0.01 0.00 0.01 -0.00 0.03C-0.00 0.06 0.88 1.50 3.98 6.58C4.88 8.07 5.97 9.85 6.38 10.54L7.14 11.79L17.31 11.81L27.48 11.83L27.97 11.98C30.26 12.69 31.89 14.44 35.03 19.62C37.75 24.11 38.51 25.10 39.95 26.06C41.65 27.19 44.32 27.98 47.26 28.22C47.75 28.26 48.27 28.31 48.44 28.32C48.94 28.36 51.69 28.30 52.44 28.23z"/></svg><span>vLin Labs</span></a>
+    <button class="round" id="theme" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.400 1.400M17.3 17.3l1.400 1.400M5.3 18.700l1.400-1.400M17.3 6.700l1.400-1.400"/></svg></button>
   </header>
+  <nav class="dock" aria-label="Main"><a href="#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Apps</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Contact</span></a><a href="#donate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span>Donate</span></a></nav>
 
-  <main>
-    <div class="section-heading" id="apps">
-      <h2>The vLin app family</h2>
-      <p>Explore the apps</p>
-    </div>
-    <div class="apps">
-      <article class="app" id="altar">
-        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/altar.svg" alt="" width="60" height="60"><h3>Altar</h3></div>
-        <p class="tagline">Pray for each other, every day.</p>
-        <p class="description">Share prayer requests with friends and family, keep private notes, and build a daily habit of prayer.</p>
-        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Altar/">Open Altar</a><a class="button secondary" href="https://github.com/victor-v-lin/Altar">Source code</a></div>
-      </article>
-      <article class="app" id="cedar">
-        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/cedar.svg" alt="" width="60" height="60"><h3>Cedar</h3></div>
-        <p class="tagline">The Bible, one story at a time.</p>
-        <p class="description">75 short stories for new Christians, plus the whole Bible in English and Traditional Chinese.</p>
-        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Cedar/">Open Cedar</a><a class="button secondary" href="https://github.com/victor-v-lin/Cedar">Source code</a></div>
-      </article>
-      <article class="app" id="lambfold">
-        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/lambfold.svg" alt="" width="60" height="60"><h3>Lambfold</h3></div>
-        <p class="tagline">Bible stories for bedtime.</p>
-        <p class="description">22 picture stories, prayers, and memory verses for kids, read aloud in English and Chinese.</p>
-        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Lambfold/">Open Lambfold</a><a class="button secondary" href="https://github.com/victor-v-lin/Lambfold">Source code</a></div>
-      </article>
-      <article class="app" id="firstindex">
-        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/firstindex.svg" alt="" width="60" height="60"><h3>FirstIndex</h3></div>
-        <p class="tagline">Start investing from zero.</p>
-        <p class="description">A simple roadmap, a compound growth chart, a budget, and a plain-English glossary.</p>
-        <div class="links"><a class="button" href="https://victor-v-lin.github.io/FirstIndex/">Open FirstIndex</a><a class="button secondary" href="https://github.com/victor-v-lin/FirstIndex">Source code</a></div>
-      </article>
-      <article class="app" id="deeper">
-        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/deeper.svg" alt="" width="60" height="60"><h3>Deeper</h3></div>
-        <p class="tagline">Skip the small talk.</p>
-        <p class="description">240 conversation starters for friends and small groups, with or without faith questions.</p>
-        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Deeper/">Open Deeper</a><a class="button secondary" href="https://github.com/victor-v-lin/Deeper">Source code</a></div>
-      </article>
-      <article class="app" id="write">
-        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/write.svg" alt="" width="60" height="60"><h3>Write</h3></div>
-        <p class="tagline">A quiet, fast place for notes.</p>
-        <p class="description">Folders, highlights, and simple formatting. Notes save on your device first, then sync when you sign in.</p>
-        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Write/">Open Write</a><a class="button secondary" href="https://github.com/victor-v-lin/Write">Source code</a></div>
-      </article>
-      <article class="app" id="say">
-        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/say.svg" alt="" width="60" height="60"><h3>Say</h3></div>
-        <p class="tagline">Messages, just with friends.</p>
-        <p class="description">A calm place for one-to-one and group chats, with people you add by email.</p>
-        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Say/">Open Say</a><a class="button secondary" href="https://github.com/victor-v-lin/Say">Source code</a></div>
-      </article>
-      <article class="app" id="brief">
-        <div class="app-heading"><img class="app-icon" src="https://victor-v-lin.github.io/home/assets/apps/brief.svg" alt="" width="60" height="60"><h3>Brief</h3></div>
-        <p class="tagline">Caught up in a few minutes.</p>
-        <p class="description">A short daily read on the news, with a watchlist for the stocks and crypto you follow.</p>
-        <div class="links"><a class="button" href="https://victor-v-lin.github.io/Brief/">Open Brief</a><a class="button secondary" href="https://github.com/victor-v-lin/Brief">Source code</a></div>
-      </article>
-    </div>
+  <main id="main">
+    <section class="intro" aria-labelledby="name">
+      <div>
+        <p class="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> San Francisco Bay Area</p>
+        <h1 id="name">Small apps for the things that matter.</h1>
+        <p class="lead">Made with care by vLin Labs.</p>
+        <p class="bio">We make thoughtful, easy-to-use apps for faith, family, friends, money, and focus. Each one is built to do one thing well.</p>
+        <div class="btns"><a class="btn primary" href="#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg> See the apps</a><a class="btn" href="https://github.com/victor-v-lin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> GitHub</a></div>
+      </div>
+      <div class="tray">
+        <h2>The vLin Labs family</h2>
+        <ul><li><a href="#altar"><img src="assets/apps/altar.svg" alt="" width="64" height="64"><span>Altar</span></a></li><li><a href="#cedar"><img src="assets/apps/cedar.svg" alt="" width="64" height="64"><span>Cedar</span></a></li><li><a href="#lambfold"><img src="assets/apps/lambfold.svg" alt="" width="64" height="64"><span>Lambfold</span></a></li><li><a href="#firstindex"><img src="assets/apps/firstindex.svg" alt="" width="64" height="64"><span>FirstIndex</span></a></li><li><a href="#deeper"><img src="assets/apps/deeper.svg" alt="" width="64" height="64"><span>Deeper</span></a></li><li><a href="#write"><img src="assets/apps/write.svg" alt="" width="64" height="64"><span>Write</span></a></li><li><a href="#say"><img src="assets/apps/say.svg" alt="" width="64" height="64"><span>Say</span></a></li><li><a href="#brief"><img src="assets/apps/brief.svg" alt="" width="64" height="64"><span>Brief</span></a></li></ul>
+      </div>
+    </section>
 
-    <section class="about" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">About us</h2>
-      <p>vLin Labs is an independent studio in the San Francisco Bay Area. We make simple, calm apps that each do one job well.</p>
-      <p>It was started by <strong>Victor Lin</strong>, Founder and CEO, who designs and builds every app. He has spent 7+ years launching software products at companies including Salesforce, eBay, and Amazon Web Services.</p>
-      <div class="actions">
-        <a class="button" href="https://victor-v-lin.github.io/home/">Meet our founder</a>
-        <a class="button secondary" href="mailto:vlin.labs@gmail.com">vlin.labs@gmail.com</a>
+    <section id="apps" aria-labelledby="apps-h">
+      <div class="head"><h2 id="apps-h">Eight apps, one job each</h2><p class="sub">They share the same calm design and the same sign-in. Open one in your browser, or add it to your Home Screen and use it like any other app.</p></div>
+      <div class="grid">
+        <article class="card app" id="altar">
+          <div class="app-top"><img src="assets/apps/altar.svg" alt="" width="60" height="60"><h3>Altar</h3></div>
+          <p class="hook">Pray for each other, every day.</p>
+          <p class="sub">Share prayer requests with friends and family, keep private notes, and build a daily habit of prayer.</p>
+          <div class="app-links"><a class="btn tint" href="https://victor-v-lin.github.io/Altar/" target="_blank" rel="noopener" aria-label="Open Altar">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn plain" href="https://github.com/victor-v-lin/Altar" target="_blank" rel="noopener" aria-label="Altar code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> Code</a></div>
+        </article>
+        <article class="card app" id="cedar">
+          <div class="app-top"><img src="assets/apps/cedar.svg" alt="" width="60" height="60"><h3>Cedar</h3></div>
+          <p class="hook">The Bible, one story at a time.</p>
+          <p class="sub">75 short stories for new Christians, plus the whole Bible in English and Traditional Chinese.</p>
+          <div class="app-links"><a class="btn tint" href="https://victor-v-lin.github.io/Cedar/" target="_blank" rel="noopener" aria-label="Open Cedar">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn plain" href="https://github.com/victor-v-lin/Cedar" target="_blank" rel="noopener" aria-label="Cedar code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> Code</a></div>
+        </article>
+        <article class="card app" id="lambfold">
+          <div class="app-top"><img src="assets/apps/lambfold.svg" alt="" width="60" height="60"><h3>Lambfold</h3></div>
+          <p class="hook">Bible stories for bedtime.</p>
+          <p class="sub">22 picture stories, prayers, and memory verses for kids, read aloud in English and Chinese.</p>
+          <div class="app-links"><a class="btn tint" href="https://victor-v-lin.github.io/Lambfold/" target="_blank" rel="noopener" aria-label="Open Lambfold">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn plain" href="https://github.com/victor-v-lin/Lambfold" target="_blank" rel="noopener" aria-label="Lambfold code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> Code</a></div>
+        </article>
+        <article class="card app" id="firstindex">
+          <div class="app-top"><img src="assets/apps/firstindex.svg" alt="" width="60" height="60"><h3>FirstIndex</h3></div>
+          <p class="hook">Start investing from zero.</p>
+          <p class="sub">A simple roadmap, a compound growth chart, a budget, and a plain-English glossary.</p>
+          <div class="app-links"><a class="btn tint" href="https://victor-v-lin.github.io/FirstIndex/" target="_blank" rel="noopener" aria-label="Open FirstIndex">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn plain" href="https://github.com/victor-v-lin/FirstIndex" target="_blank" rel="noopener" aria-label="FirstIndex code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> Code</a></div>
+        </article>
+        <article class="card app" id="deeper">
+          <div class="app-top"><img src="assets/apps/deeper.svg" alt="" width="60" height="60"><h3>Deeper</h3></div>
+          <p class="hook">Skip the small talk.</p>
+          <p class="sub">240 conversation starters for friends and small groups, with or without faith questions.</p>
+          <div class="app-links"><a class="btn tint" href="https://victor-v-lin.github.io/Deeper/" target="_blank" rel="noopener" aria-label="Open Deeper">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn plain" href="https://github.com/victor-v-lin/Deeper" target="_blank" rel="noopener" aria-label="Deeper code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> Code</a></div>
+        </article>
+        <article class="card app" id="write">
+          <div class="app-top"><img src="assets/apps/write.svg" alt="" width="60" height="60"><h3>Write</h3></div>
+          <p class="hook">A quiet, fast place for notes.</p>
+          <p class="sub">Folders, highlights, and simple formatting. Notes save on your device first, then sync when you sign in.</p>
+          <div class="app-links"><a class="btn tint" href="https://victor-v-lin.github.io/Write/" target="_blank" rel="noopener" aria-label="Open Write">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn plain" href="https://github.com/victor-v-lin/Write" target="_blank" rel="noopener" aria-label="Write code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> Code</a></div>
+        </article>
+        <article class="card app" id="say">
+          <div class="app-top"><img src="assets/apps/say.svg" alt="" width="60" height="60"><h3>Say</h3></div>
+          <p class="hook">Messages, just with friends.</p>
+          <p class="sub">A calm place for one-to-one and group chats, with people you add by email.</p>
+          <div class="app-links"><a class="btn tint" href="https://victor-v-lin.github.io/Say/" target="_blank" rel="noopener" aria-label="Open Say">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn plain" href="https://github.com/victor-v-lin/Say" target="_blank" rel="noopener" aria-label="Say code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> Code</a></div>
+        </article>
+        <article class="card app" id="brief">
+          <div class="app-top"><img src="assets/apps/brief.svg" alt="" width="60" height="60"><h3>Brief</h3></div>
+          <p class="hook">Caught up in a few minutes.</p>
+          <p class="sub">A short daily read on the news, with a watchlist for the stocks and crypto you follow.</p>
+          <div class="app-links"><a class="btn tint" href="https://victor-v-lin.github.io/Brief/" target="_blank" rel="noopener" aria-label="Open Brief">Open <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn plain" href="https://github.com/victor-v-lin/Brief" target="_blank" rel="noopener" aria-label="Brief code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> Code</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="card about">
+        <h2 id="about-h">About us</h2>
+        <p>vLin Labs is an independent studio in the San Francisco Bay Area. We make simple, calm apps that each do one job well.</p>
+        <p>It was started by <strong>Victor Lin</strong>, Founder and CEO, who designs and builds every app. He has spent 7+ years launching software products at companies including Salesforce, eBay, and Amazon Web Services.</p>
+        <div class="btns"><a class="btn tint" href="https://victor-v-lin.github.io/home/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0"/></svg> Meet our founder</a></div>
+      </div>
+    </section>
+
+    <section class="near" id="contact" aria-labelledby="contact-h">
+      <div class="hello">
+        <h2 id="contact-h">Say hello.</h2>
+        <p>Questions, ideas, or something not working? We read every message.</p>
+        <div class="btns"><a class="btn" href="mailto:vlin.labs@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg> vlin.labs@gmail.com</a></div>
+      </div>
+    </section>
+
+    <section class="near" id="donate" aria-labelledby="donate-h">
+      <div class="card give">
+        <h2 id="donate-h">Donate</h2>
+        <p>Every vLin Labs app is free to use. If one has helped you, a gift of any size helps us keep making them.</p>
+        <div class="btns"><a class="btn primary" href="https://venmo.com/u/vLin-Labs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg> Donate on Venmo</a><a class="btn" href="https://github.com/sponsors/victor-v-lin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> GitHub Sponsors</a></div>
       </div>
     </section>
   </main>
 
   <footer>
     <p>© 2026 vLin Labs</p>
-    <p class="give"><a class="button secondary" href="https://venmo.com/u/vLin-Labs" target="_blank" rel="noopener noreferrer">Support on Venmo</a> <span>or <a class="support" href="https://github.com/sponsors/victor-v-lin" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a></span></p>
+    <p><span>Designed and built by <a href="https://victor-v-lin.github.io/home/" target="_blank" rel="noopener">Victor Lin</a></span></p>
   </footer>
 
   <script>
@@ -183,6 +140,24 @@
         try { localStorage.setItem('labs.theme', root.dataset.theme); } catch (e) {}
         paint();
       });
+
+      // Highlight the section being read. The top of the page and About us have no button of their own.
+      var tabs = [].slice.call(document.querySelectorAll('.dock a')), parts = document.querySelectorAll('main > section'), queued = false, tapped = '';
+      function mark() {
+        queued = false;
+        var now = '', end = innerHeight + scrollY >= document.body.scrollHeight - 4;
+        parts.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight * .4) now = el.id; });
+        if (end && scrollY > 0) now = 'donate';
+        if (tapped) now = tapped;
+        tabs.forEach(function (a) { a.hash === '#' + now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(mark); } }
+      // Contact and Donate share the end of the page, so a tapped button stays lit until the reader scrolls on.
+      document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (a) { tapped = tabs.indexOf(a) < 0 ? '' : a.hash.slice(1); queue(); } });
+      ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, function () { tapped = ''; }, { passive: true }); });
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      mark();
     })();
   </script>
 </body>
